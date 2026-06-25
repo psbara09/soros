@@ -1,0 +1,130 @@
+# ============================================================
+# PLAYWRIGHT CLI TEST SUITE - CONFIGURATION
+# ============================================================
+# Shared/team configuration (committed to Git).
+# For local overrides, edit config.local.yaml (gitignored, auto-created).
+# Anything in config.local.yaml takes priority over this file.
+
+# Target application URL
+app:
+  url: "https://www.saucedemo.com/"
+  name: "Sauce Demo App"
+
+# Browser settings
+browser:
+  headed: false          # true = show browser, false = headless
+  timeout: 30000         # milliseconds per action
+  screenshot_on_pass: true
+  screenshot_on_fail: true
+  retries: 1             # retry failed tests up to N times (0 = no retry)
+  retry_delay: 2000      # ms to wait between retries
+
+# Environments - switch with: npm run run-tests -- --env staging
+environments:
+  default:
+    url: "https://www.saucedemo.com/"
+  # staging:
+  #   url: "https://staging.myapp.com"
+  # prod:
+  #   url: "https://myapp.com"
+
+# Requirements source - pick ONE and configure it
+# Options: "file", "jira", "confluence"
+requirements:
+  source: "file"
+
+  # --- FILE-BASED (default) ---
+  file:
+    path: "./requirements/requirements.md"   # Markdown or text file
+
+  # --- JIRA ---
+  jira:
+    host: "https://your-company.atlassian.net"
+    project_key: "PROJ"
+    jql: "project = PROJ AND type = Story AND status = 'Ready for QA'"
+    # Auth: set JIRA_EMAIL and JIRA_API_TOKEN in .env
+
+  # --- CONFLUENCE ---
+  confluence:
+    host: "https://your-company.atlassian.net"
+    space_key: "QA"
+    page_id: ""           # Specific page ID to fetch
+    # Auth: set CONFLUENCE_EMAIL and CONFLUENCE_API_TOKEN in .env
+
+# Output paths
+output:
+  test_cases: "./test-cases"
+  test_results: "./test-results"
+  screenshots: "./test-results/screenshots"
+  generate_report: true          # Auto-generate Word report after every test run
+
+# Test scripts folder
+scripts:
+  path: "./test-scripts"
+
+# Test data folder
+test_data:
+  path: "./test-data"
+
+# Authentication (if your app requires login)
+auth:
+  enabled: true
+  login_url: ""          # Override if login page is different from app.url
+  steps:
+    - action: "fill"
+      target: "Username"
+      value: "${APP_USERNAME}"
+    - action: "fill"
+      target: "Password"
+      value: "${APP_PASSWORD}"
+    - action: "click"
+      target: "Login"
+
+  # Logout steps (used when switching between credentials)
+  logout_steps:
+    - action: "click"
+      target: "Open Menu"
+    - action: "click"
+      target: "Logout"
+
+# Named credentials for multi-user test scenarios
+credentials:
+  standard_user:
+    username: "standard_user"
+    password: "secret_sauce"
+    description: "Default user with full access"
+
+  locked_user:
+    username: "locked_out_user"
+    password: "secret_sauce"
+    description: "User that is locked out"
+
+  problem_user:
+    username: "problem_user"
+    password: "secret_sauce"
+    description: "User that encounters UI bugs"
+
+  perf_user:
+    username: "performance_glitch_user"
+    password: "secret_sauce"
+    description: "User with slow performance"
+
+  error_user:
+    username: "error_user"
+    password: "secret_sauce"
+    description: "User that triggers errors"
+
+  visual_user:
+    username: "visual_user"
+    password: "secret_sauce"
+    description: "User with visual glitches"
+
+# Notifications (optional)
+notifications:
+  enabled: false
+  # slack:
+  #   webhook: "${SLACK_WEBHOOK_URL}"
+  #   on: "failure"        # "always", "failure", "success"
+  # teams:
+  #   webhook: "${TEAMS_WEBHOOK_URL}"
+  #   on: "failure"

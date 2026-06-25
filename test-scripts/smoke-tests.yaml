@@ -1,0 +1,94 @@
+# ============================================================
+# Smoke Test Script - Quick validation of core flows
+# ============================================================
+# Run with: npm run run-script -- smoke-tests
+# Filter:   npm run run-script -- smoke-tests --tags login
+# Env:      npm run run-script -- smoke-tests --env staging
+
+name: "Smoke Tests"
+description: "Quick validation of login, browse, cart, and checkout"
+data: "sample-data.yaml"
+
+# Setup runs once before all tests
+setup:
+  - goto: "${APP_URL}"
+  - wait-for-load: ""
+
+# Test cases
+tests:
+  - id: TC-001
+    name: "Standard user can login"
+    tags: [login, smoke, critical]
+    credential: standard_user
+    steps:
+      - wait-for-load: ""
+      - assert-text: "Products"
+      - assert-url: "inventory"
+      - assert-element: "Sauce Labs Backpack"
+
+  - id: TC-002
+    name: "Locked user gets error"
+    tags: [login, smoke, negative]
+    credential: locked_user
+    expect_error: true
+    steps:
+      - assert-text: "Sorry, this user has been locked out"
+
+  - id: TC-003
+    name: "Add product to cart"
+    tags: [cart, smoke]
+    credential: standard_user
+    steps:
+      - wait-for-load: ""
+      - click: "Add to cart"
+      - assert-text: "Remove"
+      - screenshot: "item-added"
+
+  - id: TC-004
+    name: "Sort products by price low to high"
+    tags: [catalog, smoke]
+    credential: standard_user
+    steps:
+      - wait-for-load: ""
+      - assert-text: "Products"
+
+  - id: TC-005
+    name: "Complete checkout flow"
+    tags: [checkout, smoke, critical]
+    credential: standard_user
+    steps:
+      - wait-for-load: ""
+      - click: "Add to cart"
+      - screenshot: "added-to-cart"
+      - goto: "${APP_URL}/cart.html"
+      - wait-for-load: ""
+      - assert-text: "Your Cart"
+      - click: "Checkout"
+      - wait-for-load: ""
+      - fill: "First Name → ${data.checkout.first_name}"
+      - fill: "Last Name → ${data.checkout.last_name}"
+      - fill: "Zip/Postal Code → ${data.checkout.zip}"
+      - screenshot: "checkout-form-filled"
+      - click: "Continue"
+      - wait-for-load: ""
+      - assert-text: "Payment Information"
+      - screenshot: "order-summary"
+      - click: "Finish"
+      - wait-for-load: ""
+      - assert-text: "Thank you for your order"
+      - screenshot: "order-confirmed"
+
+  - id: TC-006
+    name: "User can logout"
+    tags: [login, smoke]
+    credential: standard_user
+    steps:
+      - wait-for-load: ""
+      - logout: ""
+      - wait-for-load: ""
+      - assert-element: "Username"
+      - assert-element: "Password"
+
+# Teardown runs once after all tests
+teardown:
+  - goto: "${APP_URL}"

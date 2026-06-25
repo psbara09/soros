@@ -1,0 +1,19 @@
+# ============================================================
+# LOCAL OVERRIDES (this file is gitignored)
+# ============================================================
+# Anything here overrides config.yaml.
+# Use this for your machine-specific settings, credentials, URLs, etc.
+#
+# Examples:
+#
+# app:
+#   url: "http://localhost:3000"
+#
+# browser:
+#   headed: true
+#
+# credentials:
+#   my_user:
+#     username: "my-name"
+#     password: "my-pass"
+#     description: "My local dev account"

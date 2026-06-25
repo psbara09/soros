@@ -1,0 +1,26 @@
+# ============================================================
+# Test Data - Referenced in scripts as ${data.key.subkey}
+# ============================================================
+
+checkout:
+  first_name: "John"
+  last_name: "Doe"
+  zip: "10001"
+
+checkout_international:
+  first_name: "André"
+  last_name: "München"
+  zip: "80331"
+
+products:
+  backpack: "Sauce Labs Backpack"
+  bike_light: "Sauce Labs Bike Light"
+  shirt: "Sauce Labs Bolt T-Shirt"
+
+users:
+  admin:
+    name: "Admin User"
+    email: "admin@test.com"
+  standard:
+    name: "Standard User"
+    email: "user@test.com"
